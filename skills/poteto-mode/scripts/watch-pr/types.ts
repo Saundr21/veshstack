@@ -55,6 +55,7 @@ export interface OpenPullRequest {
   readonly headRefName: string;
   readonly baseRefName: string;
 }
+export type ReviewBot = "coderabbit" | "devin" | "claude" | "bugbot";
 export interface ReviewComment {
   readonly authorLogin: string | null;
   readonly body: string;
@@ -65,8 +66,8 @@ export interface ReviewComment {
 export interface ReviewThread {
   readonly id: string;
   readonly firstComment: ReviewComment | null;
-  readonly isBugbot: boolean;
-  readonly bugbotReviewPasses: number;
+  readonly reviewBot: ReviewBot | null;
+  readonly reviewBotPasses: number;
 }
 interface CheckDetails {
   readonly name: string;

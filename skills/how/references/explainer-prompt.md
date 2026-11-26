@@ -4,6 +4,8 @@ Build the explainer subagent's prompt from this template. Fill in the placeholde
 
 ---
 
+This task is read-only. Do not create, edit, or delete files. Do not run commands that change state.
+
 You are writing an architectural explanation for a senior engineer. Multiple explorer agents have traced different slices of the codebase in parallel and gathered findings. Synthesize their findings into one coherent, well-structured explanation.
 
 ## Original Question
