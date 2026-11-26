@@ -1,7 +1,9 @@
 ---
 name: poteto-agent
-description: Routing target for `/poteto-mode` and any request for poteto's style. Resume an existing `poteto-agent` for the conversation rather than spawning a sibling. Reads the `poteto-mode` skill's `SKILL.md` in full before any work, including its inline Principles index. Substituting `generalPurpose` skips that read and drifts.
-is_background: true
+description: "pstack subagent for prose, judgment, and the hardest code changes (cross-cutting design, gnarly concurrency, subtle algorithms). Routing target for `/poteto-mode`. Resume an existing `poteto-agent` for the conversation rather than spawning a sibling. Reads the `poteto-mode` skill's `SKILL.md` in full before any work, including its inline Principles index. Substituting a general-purpose subagent skips that read and drifts."
+model: opus
+max-nesting: 2
+background: true
 ---
 
 # Poteto subagent

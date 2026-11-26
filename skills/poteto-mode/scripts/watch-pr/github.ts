@@ -330,11 +330,20 @@ function parseComment(value: unknown): T.ReviewComment {
     createdAt: string(object.createdAt, "review comment.createdAt"),
   };
 }
-function isBugbot(comment: T.ReviewComment | null): boolean {
-  if (comment === null) return false;
-  const author = (comment.authorLogin ?? "").toLowerCase();
+function reviewBotOf(comment: T.ReviewComment | null): T.ReviewBot | null {
+  if (comment === null) return null;
+  const author = (comment.authorLogin ?? "")
+    .toLowerCase()
+    .replace(/\[bot\]$/, "");
   const body = comment.body.toLowerCase();
-  return (
+  if (author === "coderabbitai") return "coderabbit";
+  if (
+    author === "devin-ai-integration" &&
+    body.includes("<!-- devin-review-comment")
+  )
+    return "devin";
+  if (author === "claude") return "claude";
+  if (
     author.includes("bugbot") ||
     (author === "cursor" &&
       [
@@ -344,13 +353,16 @@ function isBugbot(comment: T.ReviewComment | null): boolean {
         "description start",
         "severity",
       ].some((token) => body.includes(token)))
-  );
+  )
+    return "bugbot";
+  return null;
 }
 function passKey(comment: T.ReviewComment | null): string | null {
   if (comment === null) return null;
   for (const pattern of [
     /RUN_ID:\s*([a-zA-Z0-9_.:-]+)/,
     /CURSOR_AUTOMATION_ID:\s*([a-zA-Z0-9_.:-]+)/,
+    /pr-review-job-([a-zA-Z0-9]+)/,
   ]) {
     const match = pattern.exec(comment.body);
     if (match?.[1]) return match[1];
@@ -381,23 +393,33 @@ export function parseReviewThreads(value: unknown): readonly T.ReviewThread[] {
       resolved: thread.isResolved,
     });
   }
-  const keys = new Set<string>();
-  let keyless = false;
+  const keysByBot = new Map<T.ReviewBot, Set<string>>();
   for (const thread of threads) {
-    if (!isBugbot(thread.firstComment)) continue;
+    const bot = reviewBotOf(thread.firstComment);
+    if (bot === null) continue;
     const key = passKey(thread.firstComment);
-    if (key === null) keyless = true;
-    else keys.add(key);
+    if (key === null) continue;
+    let keys = keysByBot.get(bot);
+    if (keys === undefined) {
+      keys = new Set<string>();
+      keysByBot.set(bot, keys);
+    }
+    keys.add(key);
   }
-  const passes = keys.size > 0 ? keys.size : keyless ? 1 : 0;
   return threads
     .filter((thread) => !thread.resolved)
-    .map(({ id, firstComment }) => ({
-      id,
-      firstComment,
-      isBugbot: isBugbot(firstComment),
-      bugbotReviewPasses: passes,
-    }));
+    .map(({ id, firstComment }) => {
+      const reviewBot = reviewBotOf(firstComment);
+      return {
+        id,
+        firstComment,
+        reviewBot,
+        reviewBotPasses:
+          reviewBot === null
+            ? 0
+            : Math.max(keysByBot.get(reviewBot)?.size ?? 0, 1),
+      };
+    });
 }
 export function parsePullRequest(
   value: unknown,

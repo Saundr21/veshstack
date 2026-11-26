@@ -252,8 +252,81 @@ it("annotates Bugbot threads with distinct review-pass counts", () => {
   };
   const threads = parseReviewThreads(response);
   expect(threads).toHaveLength(2);
-  expect(threads.map((thread) => thread.isBugbot)).toEqual([true, true]);
-  expect(threads.map((thread) => thread.bugbotReviewPasses)).toEqual([3, 3]);
+  expect(threads.map((thread) => thread.reviewBot)).toEqual([
+    "bugbot",
+    "bugbot",
+  ]);
+  expect(threads.map((thread) => thread.reviewBotPasses)).toEqual([3, 3]);
+});
+
+it("annotates each review bot with its own pass count", () => {
+  const thread = (
+    id: string,
+    login: string,
+    body: string
+  ): {
+    id: string;
+    isResolved: boolean;
+    comments: { nodes: { body: string; createdAt: string; path: null; line: null; author: { login: string } }[] };
+  } => ({
+    id,
+    isResolved: false,
+    comments: {
+      nodes: [
+        {
+          body,
+          createdAt: "now",
+          path: null,
+          line: null,
+          author: { login },
+        },
+      ],
+    },
+  });
+  const response = {
+    data: {
+      repository: {
+        pullRequest: {
+          reviewThreads: {
+            nodes: [
+              thread(
+                "coderabbit",
+                "coderabbitai",
+                "nits <!-- coderabbit-ai-generated:v1 -->"
+              ),
+              thread(
+                "devin-1",
+                "devin-ai-integration",
+                '<!-- devin-review-comment {"id": "comment_pr-review-job-abc123_0001"} --> finding'
+              ),
+              thread(
+                "devin-2",
+                "devin-ai-integration",
+                '<!-- devin-review-comment {"id": "comment_pr-review-job-def456_0001"} --> finding'
+              ),
+              thread(
+                "devin-reply",
+                "devin-ai-integration",
+                "Fixed in 44698b76a: done"
+              ),
+              thread("claude", "claude", "review finding"),
+              thread("human", "bajso", "please fix this"),
+            ],
+          },
+        },
+      },
+    },
+  };
+  const threads = parseReviewThreads(response);
+  expect(threads.map((t) => t.reviewBot)).toEqual([
+    "coderabbit",
+    "devin",
+    "devin",
+    null,
+    "claude",
+    null,
+  ]);
+  expect(threads.map((t) => t.reviewBotPasses)).toEqual([1, 2, 2, 0, 1, 0]);
 });
 
 describe("context and stack discovery", () => {

@@ -111,6 +111,21 @@ describe("snapshot query planning", () => {
     ]);
   });
 
+  it("marks a pending CodeRabbit check as review automation running", async () => {
+    const reader = fakeReader({
+      fastPath: { kind: "checks", checks: [pendingCheck("CodeRabbit")] },
+    });
+    const snapshot = await readSnapshot({
+      reader,
+      context: context(2),
+      pendingHistory: "omit",
+      allowDraft: false,
+    });
+    expect(snapshot.kind).toBe("open");
+    if (snapshot.kind !== "open") throw new Error("expected open snapshot");
+    expect(snapshot.reviewAutomationRunning).toBe(true);
+  });
+
   it("queries rollups for settled and failed lists", async () => {
     const settled = fakeReader();
     await readSnapshot({
