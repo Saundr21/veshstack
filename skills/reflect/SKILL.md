@@ -30,19 +30,19 @@ For each candidate, read the first JSONL line and check that `message.content[0]
 
 One message, three subagent calls, one per row below. Reviewers need MCP access for context lookups (tickets, chat threads, observability traces referenced in the transcript). Readonly strips MCPs.
 
-Each spawn names a pstack subagent such as `pstack:explorer`. Pass that name as the subagent type (Claude Code `subagent_type`, Devin `run_subagent` `profile`). Do not pass a `model`. The agent file sets it.
+Each spawn names a veshstack subagent such as `veshstack:explorer`. Pass that name as the subagent type (Claude Code `subagent_type`, Devin `run_subagent` `profile`). Do not pass a `model`. The agent file sets it.
 
 | Lens | Subagent | Prompt template |
 |---|---|---|
-| Judgment | `pstack:panel-a` | `references/judgment-reviewer.md` |
-| Tooling | `pstack:panel-c` | `references/tooling-reviewer.md` |
-| Divergent | `pstack:panel-a` | `references/divergent-reviewer.md` |
+| Judgment | `veshstack:panel-a` | `references/judgment-reviewer.md` |
+| Tooling | `veshstack:panel-c` | `references/tooling-reviewer.md` |
+| Divergent | `veshstack:panel-a` | `references/divergent-reviewer.md` |
 
 Pass each template verbatim, substituting the transcript path or digest where marked. Reviewers return findings in their final response.
 
 ### 3. Synthesize
 
-One `pstack:synthesizer` call. The synthesizer's quality check includes spot-verifying citations, which can require MCP access. Readonly strips MCPs. Use `references/synthesizer.md` verbatim, with each reviewer's full output inlined where marked. The synthesizer returns a structured Accepted / Rejected / Backlog list.
+One `veshstack:synthesizer` call. The synthesizer's quality check includes spot-verifying citations, which can require MCP access. Readonly strips MCPs. Use `references/synthesizer.md` verbatim, with each reviewer's full output inlined where marked. The synthesizer returns a structured Accepted / Rejected / Backlog list.
 
 ### 4. Structural enforcement check
 

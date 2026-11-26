@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Keep one canonical log.
 
-Each spawn names a pstack subagent such as `pstack:explorer`. Pass that name as the subagent type (Claude Code `subagent_type`, Devin `run_subagent` `profile`). Do not pass a `model`. The agent file sets it.
+Each spawn names a veshstack subagent such as `veshstack:explorer`. Pass that name as the subagent type (Claude Code `subagent_type`, Devin `run_subagent` `profile`). Do not pass a `model`. The agent file sets it.
 
 ## The format
 
@@ -66,7 +66,7 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 ## Cross-model review of the trail
 
-Before handing back, spawn a panel subagent (`pstack:panel-a`, `pstack:panel-b`, or `pstack:panel-c`) whose `model:` line is a different model family from the one that did the work. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky.
+Before handing back, spawn a panel subagent (`veshstack:panel-a`, `veshstack:panel-b`, or `veshstack:panel-c`) whose `model:` line is a different model family from the one that did the work. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky.
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.

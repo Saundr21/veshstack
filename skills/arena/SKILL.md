@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Fan out N parallel attempts at the same task. Read every candidate end to end. Pick the strongest as the base. Graft the best ideas from the others into it. Verify the synthesized result.
 
-Each spawn names a pstack subagent such as `pstack:explorer`. Pass that name as the subagent type (Claude Code `subagent_type`, Devin `run_subagent` `profile`). Do not pass a `model`. The agent file sets it.
+Each spawn names a veshstack subagent such as `veshstack:explorer`. Pass that name as the subagent type (Claude Code `subagent_type`, Devin `run_subagent` `profile`). Do not pass a `model`. The agent file sets it.
 
 ## Start
 
@@ -27,7 +27,7 @@ The N candidates will receive the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric. State what success looks like for *this* task, then turn it into 3-6 concrete gradeable criteria. The rubric is the picker's tool in Phase D. Candidates only see the task.
-3. Pick the runners. Default to one each on `pstack:panel-a`, `pstack:panel-b`, and `pstack:panel-c`. Spawn more when the arena covers multiple design directions. Use the same panel member N times when the work is generation-bound rather than judgment-sensitive.
+3. Pick the runners. Default to one each on `veshstack:panel-a`, `veshstack:panel-b`, and `veshstack:panel-c`. Spawn more when the arena covers multiple design directions. Use the same panel member N times when the work is generation-bound rather than judgment-sensitive.
 4. Assign output paths. Each candidate writes to its own location, per the **separate-before-serializing-shared-state** principle skill. In a git repo on Claude Code, spawn it with `isolation: "worktree"`. In a git repo on Devin, run `git worktree add --detach /tmp/arena-<slug>/candidate-<n>` for each candidate and pass that path in its brief. Remove these worktrees with `git worktree remove` after Phase F. Outside a git repo, give each candidate `/tmp/arena-<slug>/candidate-<n>/`.
 
 ## Phase B: Fan out
@@ -40,7 +40,7 @@ If a candidate fails to produce output, proceed with N-1 and note the dropout in
 
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, spawn one judge on a panel subagent (`pstack:panel-a`, `pstack:panel-b`, or `pstack:panel-c`). Prefer one whose `model:` line differs from your own model. Start its prompt with: "This task is read-only. Do not create, edit, or delete files. Do not run commands that change state." It sees the rubric and the candidates by path label, scores each criterion, and recommends a base with rationale. It runs in parallel with the parent's reading in Phase D, not with the candidates themselves. Don't spawn the judge while candidates are still writing.
+After all Phase B candidates complete, spawn one judge on a panel subagent (`veshstack:panel-a`, `veshstack:panel-b`, or `veshstack:panel-c`). Prefer one whose `model:` line differs from your own model. Start its prompt with: "This task is read-only. Do not create, edit, or delete files. Do not run commands that change state." It sees the rubric and the candidates by path label, scores each criterion, and recommends a base with rationale. It runs in parallel with the parent's reading in Phase D, not with the candidates themselves. Don't spawn the judge while candidates are still writing.
 
 ## Phase D: Pick a base
 

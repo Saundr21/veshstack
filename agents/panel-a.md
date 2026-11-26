@@ -1,6 +1,6 @@
 ---
 name: panel-a
-description: "pstack panel member A for multi-model reviews and bakeoffs. Use only when a pstack skill names `pstack:panel-a`."
+description: "veshstack panel member A for multi-model reviews and bakeoffs. Use only when a veshstack skill names `veshstack:panel-a`."
 model: claude-opus-5-5
 ---
 

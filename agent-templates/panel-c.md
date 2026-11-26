@@ -1,5 +1,5 @@
 ---
-description: "pstack panel member C for multi-model reviews and bakeoffs. Use only when a pstack skill names `pstack:panel-c`."
+description: "veshstack panel member C for multi-model reviews and bakeoffs. Use only when a veshstack skill names `veshstack:panel-c`."
 ---
 
 # Panel member C

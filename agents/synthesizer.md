@@ -1,6 +1,6 @@
 ---
 name: synthesizer
-description: "pstack subagent that merges findings into one explanation or verdict. Use when a pstack skill names `pstack:synthesizer`."
+description: "veshstack subagent that merges findings into one explanation or verdict. Use when a veshstack skill names `veshstack:synthesizer`."
 model: claude-opus-5-5
 ---
 

@@ -10,7 +10,7 @@ Spawn one reviewer per configured model to adversarially review code changes. Ea
 
 The deliverable is a synthesized verdict. Do NOT auto-apply changes.
 
-Each spawn names a pstack subagent such as `pstack:explorer`. Pass that name as the subagent type (Claude Code `subagent_type`, Devin `run_subagent` `profile`). Do not pass a `model`. The agent file sets it.
+Each spawn names a veshstack subagent such as `veshstack:explorer`. Pass that name as the subagent type (Claude Code `subagent_type`, Devin `run_subagent` `profile`). Do not pass a `model`. The agent file sets it.
 
 ## Step 1, Determine Scope
 
@@ -39,9 +39,9 @@ Launch all reviewers in a single message, one reviewer per row.
 
 | Reviewer | Subagent |
 |----------|----------|
-| A | `pstack:panel-a` |
-| B | `pstack:panel-b` |
-| C | `pstack:panel-c` |
+| A | `veshstack:panel-a` |
+| B | `veshstack:panel-b` |
+| C | `veshstack:panel-c` |
 
 Read `references/reviewer-prompt.md` and fill in the template with:
 1. The stated intent

@@ -1,10 +1,10 @@
 ---
-name: poteto-mode
-description: poteto's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for poteto, /poteto-mode, or requests to work in this style.
+name: vesh-mode
+description: vesh's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for vesh, /vesh-mode, or requests to work in this style.
 disable-model-invocation: true
 ---
 
-# Poteto mode
+# Vesh mode
 
 ## Non-negotiables
 
@@ -84,11 +84,11 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-**Use `pstack:poteto-coder` for code-writing delegates and `pstack:poteto-agent` for everything else you spawn inside a playbook step** (prose, judgment, ad-hoc helpers, and the hardest changes: cross-cutting design, gnarly concurrency, subtle algorithms). The hardest changes go to `pstack:poteto-agent` whether the task needs judgment on vague intent or is a precisely specified sequence of steps. The chat that receives `/poteto-mode` runs the playbook itself. The **how**, **architect**, **arena**, and **interrogate** skills name their own subagents. Respect what they prescribe, don't override to `poteto-agent`.
+**Use `veshstack:vesh-coder` for code-writing delegates and `veshstack:vesh-agent` for everything else you spawn inside a playbook step** (prose, judgment, ad-hoc helpers, and the hardest changes: cross-cutting design, gnarly concurrency, subtle algorithms). The hardest changes go to `veshstack:vesh-agent` whether the task needs judgment on vague intent or is a precisely specified sequence of steps. The chat that receives `/vesh-mode` runs the playbook itself. The **how**, **architect**, **arena**, and **interrogate** skills name their own subagents. Respect what they prescribe, don't override to `vesh-agent`.
 
-**Defaults for every subagent call.** Run it in the background and pass file pointers, not inlined context. Pass the subagent name as the subagent type (Claude Code `subagent_type`, Devin `run_subagent` `profile`). Do not pass a `model`. The agent file sets it. To change a model or effort, run `/setup-pstack`. It edits `agent-templates/models.json` and regenerates the agent files.
+**Defaults for every subagent call.** Run it in the background and pass file pointers, not inlined context. Pass the subagent name as the subagent type (Claude Code `subagent_type`, Devin `run_subagent` `profile`). Do not pass a `model`. The agent file sets it. To change a model or effort, run `/setup-veshstack`. It edits `agent-templates/models.json` and regenerates the agent files.
 
-You own every subagent's work. Review the diff and write your own summary, don't pass through what it said. A second opinion is the same prompt against a different panel subagent (`pstack:panel-a`, `pstack:panel-b`, `pstack:panel-c`). Agreement is high-signal.
+You own every subagent's work. Review the diff and write your own summary, don't pass through what it said. A second opinion is the same prompt against a different panel subagent (`veshstack:panel-a`, `veshstack:panel-b`, `veshstack:panel-c`). Agreement is high-signal.
 
 **Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. Resume an existing subagent only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs.
 

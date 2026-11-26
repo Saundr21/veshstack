@@ -1,20 +1,20 @@
 ---
-name: setup-pstack
-description: Configure which model and reasoning effort each pstack agent uses, on Devin and on Claude Code. Edits the agent table and regenerates the agent files. Use for /setup-pstack, "configure pstack models", "pstack budget", or changing pstack's model choices.
+name: setup-veshstack
+description: Configure which model and reasoning effort each veshstack agent uses, on Devin and on Claude Code. Edits the agent table and regenerates the agent files. Use for /setup-veshstack, "configure veshstack models", "veshstack budget", or changing veshstack's model choices.
 ---
 
-# Setup pstack
+# Setup veshstack
 
-pstack's skills name agents such as `pstack:panel-a`, not models. Each agent gets its model from its agent file: `agents/<name>.md` for Devin and `claude/agents/<name>.md` for Claude Code. The source for every agent is in `agent-templates/`: one template for each agent (`agent-templates/<name>.md`, with the description and instructions) and one table (`agent-templates/models.json`, with the models). The script `scripts/sync-agents.ts` in this skill writes both agent folders from these files. Do not edit the generated agent files by hand. Edit the table, then run the script.
+veshstack's skills name agents such as `veshstack:panel-a`, not models. Each agent gets its model from its agent file: `agents/<name>.md` for Devin and `claude/agents/<name>.md` for Claude Code. The source for every agent is in `agent-templates/`: one template for each agent (`agent-templates/<name>.md`, with the description and instructions) and one table (`agent-templates/models.json`, with the models). The script `scripts/sync-agents.ts` in this skill writes both agent folders from these files. Do not edit the generated agent files by hand. Edit the table, then run the script.
 
 ## Steps
 
-### 1. Find the pstack checkout
+### 1. Find the veshstack checkout
 
 Edit the user's checkout. Never edit a cached plugin copy.
 
-- Devin: run `devin plugins info pstack` and read the `source:` line.
-- Claude Code: find the pstack entry in `~/.claude/plugins/installed_plugins.json`, then its marketplace source in `~/.claude/plugins/known_marketplaces.json`. A path under `~/.claude/plugins/cache/` is a copy. Use the marketplace source path.
+- Devin: run `devin plugins info veshstack` and read the `source:` line.
+- Claude Code: find the veshstack entry in `~/.claude/plugins/installed_plugins.json`, then its marketplace source in `~/.claude/plugins/known_marketplaces.json`. A path under `~/.claude/plugins/cache/` is a copy. Use the marketplace source path.
 - If neither gives a local checkout, ask the user for the path.
 
 The checkout contains `agent-templates/models.json`. If it does not, stop and tell the user. If the plugin was installed from GitHub, tell the user that the change goes into their checkout and takes effect after they push it and update the plugin.
@@ -69,7 +69,7 @@ If a value fails, ask again. Do not write a value that failed.
 Write `agent-templates/models.json`. Then run this command from the checkout:
 
 ```
-bun skills/setup-pstack/scripts/sync-agents.ts
+bun skills/setup-veshstack/scripts/sync-agents.ts
 ```
 
 The script rewrites `agents/`, `claude/agents/`, and the `agents` list in `.claude-plugin/plugin.json`. Then run it again with `--check`. It must report no changes.
@@ -77,7 +77,7 @@ The script rewrites `agents/`, `claude/agents/`, and the `agents` list in `.clau
 ### 8. Verify and report
 
 - `claude plugin validate .` must pass.
-- `devin plugins info pstack` must list every agent.
+- `devin plugins info veshstack` must list every agent.
 
 Show the user a before → after table of every agent that changed. Tell the user when the change applies:
 
@@ -86,4 +86,4 @@ Show the user a before → after table of every agent that changed. Tell the use
 
 ### 9. Offer a verification skill (optional)
 
-Check whether the project has a way to drive the real app for proof (a `verify-*` skill, or an existing harness). If not, offer once: "want a project-local verification skill, so agents can drive the app the way a user does and prove changes work? I can generate one with /create-verification-skill." On yes, invoke `/create-verification-skill` (resolves wherever pstack is installed: workspace, user, or plugin). On no, move on without pushing.
+Check whether the project has a way to drive the real app for proof (a `verify-*` skill, or an existing harness). If not, offer once: "want a project-local verification skill, so agents can drive the app the way a user does and prove changes work? I can generate one with /create-verification-skill." On yes, invoke `/create-verification-skill` (resolves wherever veshstack is installed: workspace, user, or plugin). On no, move on without pushing.

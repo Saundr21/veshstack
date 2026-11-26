@@ -1,8 +1,8 @@
 {
-	"name": "pstack",
-	"displayName": "pstack",
+	"name": "veshstack",
+	"displayName": "veshstack",
 	"version": "0.15.5",
-	"description": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",
+	"description": "if you want to go fast, go deep first. veshstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",
 	"author": {
 		"name": "Saundr21",
 		"email": "sarvesh@hypernova.trade"
@@ -11,8 +11,8 @@
 	"repository": "https://github.com/Saundr21/veshstack",
 	"license": "MIT",
 	"keywords": [
-		"pstack",
-		"poteto-mode",
+		"veshstack",
+		"vesh-mode",
 		"workflow",
 		"principles",
 		"agent-style",
@@ -25,8 +25,8 @@
 		"./claude/agents/panel-a.md",
 		"./claude/agents/panel-b.md",
 		"./claude/agents/panel-c.md",
-		"./claude/agents/poteto-agent.md",
-		"./claude/agents/poteto-coder.md",
+		"./claude/agents/vesh-agent.md",
+		"./claude/agents/vesh-coder.md",
 		"./claude/agents/synthesizer.md"
 	]
 }
