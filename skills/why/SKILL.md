@@ -61,7 +61,7 @@ Capture this as seed context (file paths, symbols, commits, PR numbers, linked t
 
 ### Discovery
 
-Before spawning investigators, list the available MCPs from the Cursor environment. Use the available-tools map when present. Otherwise inspect the `mcps/` directory Cursor exposes for enabled MCP servers.
+Before spawning investigators, list the MCP servers in this session. On Devin, call `mcp_list_servers`, then `mcp_list_tools` for each server. On Claude Code, read the MCP tools in your tool list. Their names have the form `mcp__<server>__<tool>`.
 
 Map each available MCP to one evidence category:
 
@@ -80,8 +80,7 @@ Aim for a complete **coverage map**, not a minimal one. Document the null, don't
 Launch all matching investigators in a single message so they run concurrently. Don't ask one agent to cover multiple MCPs.
 
 Subagent config (each):
-- subagent: `veshstack:explorer`
-- `readonly`: `false` (agent mode). **Do not use readonly/Ask mode.** It strips MCP access, which disables MCP-backed investigators entirely. Investigators still shouldn't write anything.
+- subagent: `veshstack:explorer`. It keeps the session's MCP servers and does not write files.
 
 Each investigator gets:
 1. The base prompt from `references/investigator-prompt.md`
@@ -123,8 +122,7 @@ If your scope assessment suggests a single-commit trivial target where the PR de
 
 Spawn one synthesizer subagent:
 
-- subagent: `veshstack:synthesizer`
-- `readonly`: `false` (agent mode). The synthesizer's quality check spot-verifies citations, which can require MCP access. Readonly/Ask mode strips MCPs and defeats that.
+- subagent: `veshstack:synthesizer`. It keeps the session's MCP servers, because its quality check spot-verifies citations.
 
 The synthesizer gets:
 1. The investigator findings, including any null results and any categories skipped with justification
