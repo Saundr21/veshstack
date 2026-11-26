@@ -1,8 +1,7 @@
 ---
 name: panel-a
 description: "pstack panel member A for multi-model reviews and bakeoffs. Use only when a pstack skill names `pstack:panel-a`."
-model: opus
-effort: xhigh
+model: claude-opus-5-5
 ---
 
 # Panel member A

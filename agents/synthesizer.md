@@ -1,7 +1,7 @@
 ---
 name: synthesizer
 description: "pstack subagent that merges findings into one explanation or verdict. Use when a pstack skill names `pstack:synthesizer`."
-model: opus
+model: claude-opus-5-5
 ---
 
 # Synthesizer

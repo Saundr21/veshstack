@@ -1,74 +1,89 @@
 ---
 name: setup-pstack
-description: Configure which models pstack uses per role and at what reasoning budget. Detects your available models and writes an always-applied rule that overrides the skill defaults. Use for /setup-pstack, "configure pstack models", "pstack budget", or changing pstack's model choices.
+description: Configure which model and reasoning effort each pstack agent uses, on Devin and on Claude Code. Edits the agent table and regenerates the agent files. Use for /setup-pstack, "configure pstack models", "pstack budget", or changing pstack's model choices.
 ---
 
 # Setup pstack
 
-Write `~/.cursor/rules/pstack-models.mdc`, an always-applied rule that sets pstack's model per role.
+pstack's skills name agents such as `pstack:panel-a`, not models. Each agent gets its model from its agent file: `agents/<name>.md` for Devin and `claude/agents/<name>.md` for Claude Code. The source for every agent is in `agent-templates/`: one template for each agent (`agent-templates/<name>.md`, with the description and instructions) and one table (`agent-templates/models.json`, with the models). The script `scripts/sync-agents.ts` in this skill writes both agent folders from these files. Do not edit the generated agent files by hand. Edit the table, then run the script.
 
 ## Steps
 
-### 1. Detect available models
+### 1. Find the pstack checkout
 
-Enumerate the model slugs you can pass to a `Task` subagent in this session. That is the dependable source. If Cursor also exposes a models API or CLI that lists the user's entitled models, prefer it for completeness. If you cannot detect any, ask the user to paste the slugs they have access to. Never write a real slug you have not confirmed is available. The aliases `inherit-parent` and `auto` are always valid even though they are not detected slugs.
+Edit the user's checkout. Never edit a cached plugin copy.
 
-### 2. Load current state
+- Devin: run `devin plugins info pstack` and read the `source:` line.
+- Claude Code: find the pstack entry in `~/.claude/plugins/installed_plugins.json`, then its marketplace source in `~/.claude/plugins/known_marketplaces.json`. A path under `~/.claude/plugins/cache/` is a copy. Use the marketplace source path.
+- If neither gives a local checkout, ask the user for the path.
 
-The default role-to-model mapping is the rule shape shown in step 5 below. If `~/.cursor/rules/pstack-models.mdc` already exists, read it and treat its `# budget` line and its role values as the current choices. Otherwise start from those defaults. A line whose role is not in step 5, such as `how critics`, is from a retired role. Drop it.
+The checkout contains `agent-templates/models.json`. If it does not, stop and tell the user. If the plugin was installed from GitHub, tell the user that the change goes into their checkout and takes effect after they push it and update the plugin.
 
-### 3. Budget, map, and confirm
+### 2. Detect the available models
 
-**(a) Ask for a budget.** Prefer AskQuestion over free text. Offer these four options with these exact labels, and name the current budget when the rule records one.
+- Devin: run `devin models list`. Each ID is a model family plus an effort suffix, for example `claude-opus-5-5-xhigh`. Devin short names such as `opus`, `gpt`, or `swe` can point to older models, so the table stores the family (`claude-opus-5-5`), never a short name.
+- Claude Code: a model is `opus`, `sonnet`, `haiku`, `fable`, or a full ID such as `claude-opus-5-5`. The effort levels are `low`, `medium`, `high`, `xhigh`, and `max`.
 
-- `unlimited — keep max`
-- `large — xhigh reasoning`
-- `medium — high reasoning`
-- `small — medium reasoning`
+If one CLI is not installed, configure only the other harness and tell the user.
 
-**(b) Apply it.** Build the working table from the skill defaults, and on a re-run keep any role you changed by family, list, or alias (`inherit-parent`, `auto`). `unlimited` leaves every effort as in that table. `large`, `medium`, and `small` set the effort token of every real slug, panel entries included, to `xhigh`, `high`, or `medium`. The effort token is the last token, or the one before a trailing `fast`, on the ladder `max` > `xhigh` > `high` > `medium` > `low`. If the result is not a detected slug, use the same family's detected slug with the highest effort at or below the target, else mark the role as needing a choice. `inherit-parent` and `auto` do not change. So `small` turns `claude-opus-5-5-max` into `claude-opus-5-5-medium`, and `grok-4.7-xhigh-fast` into `grok-4.7-medium-fast`.
+### 3. Show the current state
 
-**(c) Show the roles and confirm.** Show every role with its model, marking any real slug not in the detected set as needing a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the detected models plus `inherit-parent` and `auto` (both mean: this role runs on the parent chat model, which is how Auto users stay on Auto) as the options. Prefer AskQuestion over free text. For panel roles (arena runners, architect runners, interrogate reviewers) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena selects one value from it whose model family differs from the parent's when possible. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
+Read `agent-templates/models.json`. Show one table with these columns: agent, what it does (the `description` in `agent-templates/<name>.md`), Devin model, Claude Code model, effort.
 
-### 4. Validate
+### 4. Ask for a budget
 
-Every real slug written must be in the detected set. `inherit-parent` and `auto` always pass. If a chosen real slug is not available, stop and ask again.
+Ask with the structured question tool (`ask_user_question` on Devin, `AskUserQuestion` on Claude Code). Offer these options with these exact labels, and name the current budget:
 
-### 5. Write the rule
+- `session default (default)`
+- `xhigh`
+- `high`
+- `medium`
+- `max`
 
-Write `~/.cursor/rules/pstack-models.mdc` with `alwaysApply: true`, a `# budget` line with the chosen label and its target effort, and one line per role, using the same labels poteto-mode uses. Overwrite the whole file so re-runs stay idempotent. Shape:
+The budget is the effort for every agent. `session default` is `null` in the table and sets no effort:
+
+- Claude Code: an agent on the session's model runs at the session effort. An agent on another model runs at that model's default effort. The `CLAUDE_CODE_SUBAGENT_EFFORT` environment variable changes that default for all subagents.
+- Devin: the agent file names the model family without an effort suffix, and Devin runs the family's default variant (for example `claude-opus-5-5` runs as `claude-opus-5-5-medium`).
+
+Do not recommend `max`. Use it only when the user chooses it. An agent that has its own `effort` in the table keeps it. Tell the user which agents keep their own effort.
+
+### 5. Ask for agent changes
+
+Ask whether to accept the table as it is or to change agents. For each change, offer the models from step 2 for that harness.
+
+The panel agents (`panel-a`, `panel-b`, `panel-c`) must stay on three different models on each harness, because `interrogate` and `arena` get their signal from model diversity. If a change puts two panel members on the same model, warn the user before you write.
+
+A model value of `null` writes no model line. On Claude Code that agent runs on the parent's model. On Devin it runs on the default subagent model.
+
+### 6. Validate
+
+For each agent on each harness, check the model and the effort together:
+
+- Devin: with an effort, `<family>-<effort>` must be an ID in `devin models list`. If the family has no ID at that effort, use the highest listed effort below it and tell the user. With no effort, at least one listed ID must start with `<family>-`.
+- Claude Code: the model must be one of the values in step 2.
+
+If a value fails, ask again. Do not write a value that failed.
+
+### 7. Write and regenerate
+
+Write `agent-templates/models.json`. Then run this command from the checkout:
 
 ```
----
-description: pstack per-role model choices (overrides skill defaults)
-alwaysApply: true
----
-# pstack model configuration. One line per role. Delete a line to fall back to the skill default.
-# `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit Task `model`). Alias entries in a panel list still count toward its fan-out.
-# budget: unlimited (max)
-feature, refactoring: grok-4.7-xhigh-fast
-bug-fix: grok-4.7-xhigh-fast
-perf-issue: grok-4.7-xhigh-fast
-hillclimb: grok-4.7-xhigh-fast
-judgment and prose: claude-opus-5-5-max
-hardest tasks: claude-opus-5-5-max
-how explorer: grok-4.7-xhigh-fast
-how explainer: claude-opus-5-5-max
-why investigators: grok-4.7-xhigh-fast
-why synthesizer: claude-opus-5-5-max
-reflect tooling: gpt-5.6-sol-max
-reflect judgment, divergent, synthesizer: claude-opus-5-5-max
-arena runners: claude-opus-5-5-max, gpt-5.6-sol-max, grok-4.7-xhigh-fast
-arena cross-judge pool: claude-opus-5-5-max, gpt-5.6-sol-max, grok-4.7-xhigh-fast
-swarm workers: grok-4.7-xhigh-fast
-architect runners: claude-opus-5-5-max, gpt-5.6-sol-max, grok-4.7-xhigh-fast
-interrogate reviewers: claude-opus-5-5-max, gpt-5.6-sol-max, grok-4.7-xhigh-fast
+bun skills/setup-pstack/scripts/sync-agents.ts
 ```
 
-### 6. Confirm
+The script rewrites `agents/`, `claude/agents/`, and the `agents` list in `.claude-plugin/plugin.json`. Then run it again with `--check`. It must report no changes.
 
-Tell the user the rule was written and that it applies to new sessions. Re-running this skill updates it.
+### 8. Verify and report
 
-### 7. Offer a verification skill (optional)
+- `claude plugin validate .` must pass.
+- `devin plugins info pstack` must list every agent.
+
+Show the user a before → after table of every agent that changed. Tell the user when the change applies:
+
+- Devin, local install: from the next session.
+- Claude Code: after `claude plugin update`, in a new session.
+
+### 9. Offer a verification skill (optional)
 
 Check whether the project has a way to drive the real app for proof (a `verify-*` skill, or an existing harness). If not, offer once: "want a project-local verification skill, so agents can drive the app the way a user does and prove changes work? I can generate one with /create-verification-skill." On yes, invoke `/create-verification-skill` (resolves wherever pstack is installed: workspace, user, or plugin). On no, move on without pushing.

@@ -2,7 +2,6 @@
 name: panel-c
 description: "pstack panel member C for multi-model reviews and bakeoffs. Use only when a pstack skill names `pstack:panel-c`."
 model: fable
-effort: xhigh
 ---
 
 # Panel member C

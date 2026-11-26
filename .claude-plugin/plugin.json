@@ -20,13 +20,13 @@
 		"unslop"
 	],
 	"agents": [
-		"./agents/poteto-agent.md",
-		"./agents/comment-sicko.md",
-		"./agents/synthesizer.md",
-		"./agents/panel-a.md",
-		"./claude/agents/poteto-coder.md",
+		"./claude/agents/comment-sicko.md",
 		"./claude/agents/explorer.md",
+		"./claude/agents/panel-a.md",
 		"./claude/agents/panel-b.md",
-		"./claude/agents/panel-c.md"
+		"./claude/agents/panel-c.md",
+		"./claude/agents/poteto-agent.md",
+		"./claude/agents/poteto-coder.md",
+		"./claude/agents/synthesizer.md"
 	]
 }

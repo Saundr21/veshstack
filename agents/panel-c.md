@@ -1,8 +1,7 @@
 ---
 name: panel-c
 description: "pstack panel member C for multi-model reviews and bakeoffs. Use only when a pstack skill names `pstack:panel-c`."
-model: gpt
-effort: xhigh
+model: gpt-6-2-astra
 ---
 
 # Panel member C

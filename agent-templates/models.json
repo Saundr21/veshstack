@@ -1,0 +1,13 @@
+{
+	"budget": null,
+	"agents": {
+		"comment-sicko": { "devin": null, "claude": null },
+		"explorer": { "devin": "swe-2-1", "claude": "sonnet" },
+		"panel-a": { "devin": "claude-opus-5-5", "claude": "opus" },
+		"panel-b": { "devin": "swe-2-1", "claude": "sonnet" },
+		"panel-c": { "devin": "gpt-6-2-astra", "claude": "fable" },
+		"poteto-agent": { "devin": "claude-opus-5-5", "claude": "opus" },
+		"poteto-coder": { "devin": "swe-2-1", "claude": "sonnet" },
+		"synthesizer": { "devin": "claude-opus-5-5", "claude": "opus" }
+	}
+}
