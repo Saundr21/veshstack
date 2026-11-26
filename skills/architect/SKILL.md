@@ -22,6 +22,8 @@ Open a todolist with one entry per phase before starting.
 
 Build a real mental model of every system the new code touches. Run the **how** skill over the relevant subsystems.
 
+If the work comes from a ticket, use the ticket brief from the **ticket-context** skill as part of the grounding. If a ticket ID is known and this session has no brief yet, run `ticket-context` in plan mode first. Its `how` run counts as this phase's `how` for the code that the ticket touches. Run `how` again only for other subsystems that the design touches.
+
 Naming a file isn't grounding. Produce the traced model `how` prescribes. If the design redefines ownership or layering, also run the **why** skill on the existing shape so the rationale becomes a constraint, not a guess.
 
 Skip Phase A only when the work is genuinely greenfield with no surrounding system to integrate.
@@ -29,6 +31,8 @@ Skip Phase A only when the work is genuinely greenfield with no surrounding syst
 ## Phase B: Sketch
 
 Run the **arena** skill with the design-sketch task and the Phase A grounding artifacts. Pass `references/runner-prompt.md` as each runner's prompt. Each candidate produces a design package shaped per `references/rationale-template.md`.
+
+When there is a ticket brief, every runner gets the brief and its challenge table. Runners design toward the ticket's goal, not its wording. A candidate that changes the scope or the acceptance criteria says so in its rationale, so that the synthesis can bring it to the user.
 
 Design it twice. Require at least two structurally distinct candidates before synthesis, even when the first looks sufficient. This is the **exhaust-the-design-space** principle skill made concrete. Whole-shape alternatives, not point fixes inside one shape.
 

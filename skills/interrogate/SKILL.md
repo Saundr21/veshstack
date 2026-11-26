@@ -30,6 +30,7 @@ Before spawning reviewers, state the intent explicitly. Derive this from:
 - Commit messages
 - PR description if one exists
 - The code itself
+- The ticket, when the work comes from one. Run the **ticket-context** skill in review mode and use its brief. In the intent paragraph, name where the diff differs from the ticket.
 
 Write one clear paragraph. If you're unsure about the intent, ask the user before proceeding.
 
