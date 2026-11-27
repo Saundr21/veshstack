@@ -10,6 +10,10 @@ Explore the codebase to answer "how does X work?" questions. Produce architectur
 
 Each spawn names a veshstack subagent such as `veshstack:explorer`. Pass that name as the subagent type (Claude Code `subagent_type`, Devin `run_subagent` `profile`). Do not pass a `model`. The agent file sets it.
 
+## Step 0. Wiki Map (optional)
+
+If the session has a repo wiki tool and the repo is indexed, get a map first, per `references/wiki-lookup.md`. Use it to choose the scope in Step 1 and the angles in Step 2a. Pass its starting points to each explorer, or to the explainer, as `{WIKI_STARTING_POINTS}`. With no wiki, skip this step and leave the placeholder empty.
+
 ## Step 1. Assess Complexity
 
 If the scope is ambiguous, state your interpretation and explore. The user can redirect.

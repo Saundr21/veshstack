@@ -16,6 +16,12 @@ Other explorers are investigating different slices of the same subsystem in para
 
 {EXPLORATION_ANGLE}
 
+## Starting Points (unverified)
+
+{WIKI_STARTING_POINTS}
+
+These come from a generated repo wiki and can be out of date. Use them to find the code faster. Do not report a fact from them until you have read it in the code. If this section is empty, start from scratch.
+
 ## Exploration Instructions
 
 Start by finding the relevant code. Use Glob to find directories and files, Grep to find key symbols, Read to understand the actual implementation. Don't guess from names. Read the code.

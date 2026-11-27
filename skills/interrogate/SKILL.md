@@ -49,8 +49,11 @@ Read `references/reviewer-prompt.md` and fill in the template with:
 2. The diff or file contents
 3. The review rubric from `references/rubric.md`
 4. The code-quality lens from `references/code-quality-review.md`
+5. The affected paths, when `ticket-context` found them in this session
 
 The same filled template goes to all reviewers, so every model applies the code-quality lens.
+
+For a code change, also run the **blast-radius** skill on the diff in the same message, unless `ticket-context` already ran it on this diff. Its confirmed risks join the findings in Step 4. Its safety fact goes to the verdict.
 
 ## Step 4, Synthesize
 

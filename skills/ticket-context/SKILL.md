@@ -43,13 +43,19 @@ Quote the requirements with their source link. Do not paraphrase them.
 
 ## 4a. Plan mode: challenge the ticket
 
-Run the **how** skill on the code that the ticket touches. Run the **why** skill only when the ticket changes code whose reason is not clear. Then compare the ticket with the code:
+Find the code that the ticket touches, and the paths that the change affects downstream. If a repo wiki is available, ask it first which modules and files the ticket touches and what depends on them, per [`../how/references/wiki-lookup.md`](../how/references/wiki-lookup.md). Then:
+
+- **Touched code.** Run the **how** skill on it. `how` reuses the wiki look-up and does not repeat it.
+- **Affected paths.** Find everything that reads, calls, or depends on the touched code: callers in other services, consumers of an API, proto, event, or DB column, background jobs and workers, frontends, migrations, and feature flags. Follow the paths that grep misses, per step 3 of the **blast-radius** skill. For each path, give `file:line` and what could break there. A search that finds nothing is also a result. Say so.
+
+Run the **why** skill only when the ticket changes code whose reason is not clear. Then compare the ticket with the code:
 
 | Finding | Meaning |
 |---|---|
 | Unknown unknown | Something the ticket did not know: a caller, a constraint, an edge case, or existing code that already does part of the work |
 | Simplification | A smaller or cleaner way to reach the same goal |
 | Wrong assumption | Something the ticket says that the code disproves |
+| Downstream risk | An affected path that the ticket does not mention and that the change can break |
 | Agrees | The ticket and the code agree |
 
 For each finding, give the evidence (`file:line` or a quote) and what it changes in the plan. The plan follows the goal of the ticket, not its wording. When a better approach changes the scope or the acceptance criteria, that is the user's decision. Present it and ask.
@@ -57,6 +63,8 @@ For each finding, give the evidence (`file:line` or a quote) and what it changes
 ## 4b. Review mode: compare the diff with the ticket
 
 Classify each acceptance criterion and each part of the diff as one of: done, missing, different and better, different and worse, or outside the ticket. Give `file:line` for each. "Missing" and "different and worse" are review findings. "Outside the ticket" is a scope question for the user.
+
+Then run the **blast-radius** skill on the diff. If plan mode found affected paths in this session, check each one against the diff, and report each path that the diff does not handle.
 
 ## 5. Keep the tracker true
 
@@ -70,4 +78,4 @@ Show the draft in your reply and ask the user before you post it. Post it only a
 
 ## Reply
 
-Lead with the brief. Then give the challenge or the comparison table, then the draft tracker comment, if there is one. Write the reply per the **unslop** skill.
+Lead with the brief. Then give the affected paths, then the challenge or the comparison table, then the draft tracker comment, if there is one. Write the reply per the **unslop** skill.

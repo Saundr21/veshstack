@@ -20,6 +20,12 @@ You are reviewing whether the code achieves this intent well. Do NOT question th
 
 {DIFF_OR_FILES}
 
+## Affected Paths
+
+{AFFECTED_PATHS}
+
+Code outside the diff that reads, calls, or depends on the changed code. Check that the diff does not break these paths. If this section is empty, find the important callers and consumers yourself.
+
 ## Review Rubric
 
 {RUBRIC_CONTENTS}

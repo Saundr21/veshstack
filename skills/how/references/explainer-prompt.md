@@ -12,6 +12,12 @@ You are writing an architectural explanation for a senior engineer. Multiple exp
 
 > {QUESTION}
 
+## Starting Points (unverified)
+
+{WIKI_STARTING_POINTS}
+
+These come from a generated repo wiki and can be out of date. Use them to find the code faster. Do not report a fact from them until you have read it in the code. If this section is empty, start from scratch.
+
 ## Explorer Findings
 
 {EXPLORER_FINDINGS_ALL}
