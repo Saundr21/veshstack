@@ -1,0 +1,14 @@
+{
+	"name": "veshstack",
+	"description": "veshstack: a personal fork of pstack for Claude Code and Devin",
+	"owner": {
+		"name": "Saundr21"
+	},
+	"plugins": [
+		{
+			"name": "veshstack",
+			"source": "./",
+			"description": "if you want to go fast, go deep first. rigorous agent workflows you can parallelize with confidence."
+		}
+	]
+}
