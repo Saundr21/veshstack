@@ -50,8 +50,11 @@ Read `references/reviewer-prompt.md` and fill in the template with:
 3. The review rubric from `references/rubric.md`
 4. The code-quality lens from `references/code-quality-review.md`
 5. The affected paths, when `ticket-context` found them in this session
+6. The specialist lenses that the diff triggers
 
-The same filled template goes to all reviewers, so every model applies the code-quality lens.
+**Specialist lenses.** Match the changed files and the diff against the "Run when triggered" table in [`../code-review/SKILL.md`](../code-review/SKILL.md) Step 4. For each match, read that specialist's agent template (for example [`../../agent-templates/db-reviewer.md`](../../agent-templates/db-reviewer.md)) and use its checklist as a lens: the body under its title, without the access line and the Output section. For `db-reviewer`, use only Part 1, because a lens reviews code and runs no production queries. With no match, leave the section empty.
+
+The same filled template goes to all reviewers, so every model applies the code-quality lens and the same specialist lenses.
 
 For a code change, also run the **blast-radius** skill on the diff in the same message, unless `ticket-context` already ran it on this diff. Its confirmed risks join the findings in Step 4. Its safety fact goes to the verdict.
 

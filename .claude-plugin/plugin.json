@@ -4,8 +4,7 @@
 	"version": "0.15.5",
 	"description": "if you want to go fast, go deep first. veshstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",
 	"author": {
-		"name": "Saundr21",
-		"email": "sarvesh@hypernova.trade"
+		"name": "Saundr21"
 	},
 	"homepage": "https://github.com/Saundr21/veshstack",
 	"repository": "https://github.com/Saundr21/veshstack",
@@ -25,6 +24,14 @@
 		"./claude/agents/panel-a.md",
 		"./claude/agents/panel-b.md",
 		"./claude/agents/panel-c.md",
+		"./claude/agents/api-reviewer.md",
+		"./claude/agents/concurrency-reviewer.md",
+		"./claude/agents/db-reviewer.md",
+		"./claude/agents/design-reviewer.md",
+		"./claude/agents/infra-reviewer.md",
+		"./claude/agents/security-reviewer.md",
+		"./claude/agents/simplifier.md",
+		"./claude/agents/test-reviewer.md",
 		"./claude/agents/vesh-agent.md",
 		"./claude/agents/vesh-coder.md",
 		"./claude/agents/synthesizer.md"

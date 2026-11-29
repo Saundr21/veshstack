@@ -34,6 +34,12 @@ Code outside the diff that reads, calls, or depends on the changed code. Check t
 
 {CODE_QUALITY_CONTENTS}
 
+## Specialist Lenses
+
+{SPECIALIST_LENSES}
+
+Extra checklists for the areas that this diff touches. Apply each one in addition to the rubric and the code-quality lens. If this section is empty, the diff triggered none.
+
 ## Instructions
 
 Review the code through every lens in the rubric and the code-quality lens above that you find relevant. Do not force lenses that don't apply. A simple bug fix does not need paragraphs about architectural integrity.

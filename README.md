@@ -127,6 +127,7 @@ for long runs on devin, pair [`/vesh-mode`](./skills/vesh-mode/SKILL.md) with `/
 | [`/how`](./skills/how/SKILL.md) | you want a walkthrough of how a subsystem works. |
 | [`/why`](./skills/why/SKILL.md) | you want to know why something was built this way. discovers available MCPs at run time and queries each evidence category in parallel (source control, issue tracker, long-form docs, real-time chat, infra observability, error tracking, analytics warehouse). |
 | [`/ticket-context`](./skills/ticket-context/SKILL.md) | your work comes from a ticket. reads the ticket and its project, checks it against the real code, and drafts a linear update when the code does better than the ticket. |
+| [`/code-review`](./skills/code-review/SKILL.md) | you want a full review of a pr, a branch, or a commit: repo rules, the ticket, a three-model bug panel, specialists chosen by the changed files, and a database reviewer that measures queries on prod through the repo's read-only path. report only. |
 | [`/recall`](./skills/recall/SKILL.md) | you're starting or resuming work and want your recent context on a topic rebuilt from your own chat history and the shared record, handed back as a tight current-state brief. |
 | [`/blast-radius`](./skills/blast-radius/SKILL.md) | you have a small-looking change and want to know what else it could break, with the one fact it's safe because of proven by running code, not asserted. |
 | [`/architect`](./skills/architect/SKILL.md) | you're about to write code that crosses a function boundary and want the caller's usage, types, and module shape settled first. |
@@ -252,7 +253,7 @@ a few things `vesh-mode` references but doesn't bundle:
 
 ## why are there no planning skills?
 
-claude code and devin both have a plan mode, and it works with veshstack. inside [`/vesh-mode`](./skills/vesh-mode/SKILL.md), ask it to plan or discuss, for example `/vesh-mode discuss and plan HN-123`. it reads the ticket with [`/ticket-context`](./skills/ticket-context/SKILL.md), runs the playbook up to the design, then stops and shows you the plan.
+claude code and devin both have a plan mode, and it works with veshstack. inside [`/vesh-mode`](./skills/vesh-mode/SKILL.md), ask it to plan or discuss, for example `/vesh-mode discuss and plan ENG-123`. it reads the ticket with [`/ticket-context`](./skills/ticket-context/SKILL.md), runs the playbook up to the design, then stops and shows you the plan.
 
 ## make it yours
 
